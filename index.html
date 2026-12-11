@@ -122,6 +122,10 @@ select{width:100%;font-size:18px;padding:14px;border:2px solid var(--line);borde
 .pnote{font-size:12px;margin-top:10px;line-height:1.7}
 .furu{background:#fff;border-radius:14px;padding:12px;margin-top:12px;font-size:12px;color:var(--sub)}
 .furu b{display:block;font-size:22px;color:var(--ink)}
+.sub-h{font-size:15px;font-weight:800;margin:18px 0 8px;padding-top:14px;border-top:1px solid rgba(8,80,65,.15)}
+.more{background:rgba(255,255,255,.6);border-radius:14px;padding:12px;margin-top:12px;font-size:12px;line-height:1.7}
+.more b{display:block;font-size:13px;margin-bottom:4px}
+.more span{display:block}
 .sum{margin:12px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
 .sum h3{margin:0 0 6px;font-size:16px}
 .srow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0F1F5;font-size:14px}
@@ -151,7 +155,7 @@ details summary{cursor:pointer;color:var(--navy2)}
     <h2>わかること</h2>
     <div class="li"><div class="ic" style="background:#EEF2FA"><svg viewBox="0 0 24 24" fill="none" stroke="#1B2F5B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><div><b>手取りと、引かれるお金</b><span>社会保険・所得税・住民税の内わけ</span></div></div>
     <div class="li"><div class="ic" style="background:#FFF4E6"><svg viewBox="0 0 24 24" fill="none" stroke="#D85A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></div><div><b>攻め：副業でいくら残る？</b><span>目標の金額から、必要なもうけも逆算</span></div></div>
-    <div class="li"><div class="ic" style="background:#E6F6F0"><svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><div><b>守り：税金をいくら減らせる？</b><span>iDeCo・ふるさと納税のめやす</span></div></div>
+    <div class="li"><div class="ic" style="background:#E6F6F0"><svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><div><b>守り：税金をいくら減らせる？</b><span>iDeCo・NISA・ふるさと納税のめやす</span></div></div>
   </div>
   <button class="cta" id="startBtn">診断をはじめる</button>
   <p class="small">入れた数字は、このスマホの中だけで計算します。どこにも送られません。</p>
@@ -274,7 +278,19 @@ details summary{cursor:pointer;color:var(--navy2)}
       <div class="hl">へる税金（1年）<b id="idecoSave">—</b></div>
     </div>
     <div class="pnote">入れたお金は全部が所得から引かれ（所得控除）、そのぶん所得税と住民税が減ります。原則60歳まで引き出せません。入れられる上限は、勤め先の年金の制度でちがいます。</div>
+    <div class="sub-h">NISA（少額投資非課税制度）</div>
+    <div class="inl" style="font-size:14px">もし、もうけが 1年 <input id="nisa" type="number" inputmode="decimal" min="0" max="1000" step="1" value="10"> 万円 出たら</div>
+    <div class="pair">
+      <div>ふつうの口座の税金<b id="nisaTax">—</b></div>
+      <div class="hl">NISA なら<b>0円</b></div>
+    </div>
+    <div class="pnote">NISA は、増えたお金（売ったもうけ・配当）にかかる約20%の税金（20.315%）が0円になる制度です。入れたお金で、毎年の所得税・住民税は減りません。もうけが出なかったときは、関係ありません。</div>
     <div class="furu">ふるさと納税の上限のめやす（1年）<b id="furu">—</b>2,000円を引いた残りが、所得税と住民税から引かれる上限のめやす（攻め・守りをしたあとの所得で計算）</div>
+    <div class="more"><b>ほかにも、税金が減る控除があります</b>
+      <span>・生命保険料控除：生命保険・医療保険などの保険料（年末調整で出す）</span>
+      <span>・医療費控除：病院代などが1年に10万円をこえたとき（確定申告）</span>
+      <span>・小規模企業共済：副業を個人事業でしている人。入れたお金が全部、所得から引かれる</span>
+    </div>
   </div>
 
   <div class="sum">
@@ -531,6 +547,7 @@ function render(){
   $("idecoYear").textContent = "約" + man(idecoYear) + "万円";
   $("idecoSave").textContent = "約" + man(mamori) + "万円";
   $("furu").textContent = "約" + man(furusatoMax(rAll)) + "万円";
+  $("nisaTax").textContent = "約" + man(Math.floor(num("nisa", 0) * 10000 * 0.20315)) + "万円";
 
   // まとめ
   const seme = profit - addTax, tot = seme + mamori;
@@ -577,7 +594,7 @@ function init(){
     document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
     document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.dataset.panel === t.dataset.tab));
   });
-  ["goal","sideInc","sideExp","ideco"].forEach(id => $(id).addEventListener("input", render));
+  ["goal","sideInc","sideExp","ideco","nisa"].forEach(id => $(id).addEventListener("input", render));
   setInc(S.inc);
 }
 init();
