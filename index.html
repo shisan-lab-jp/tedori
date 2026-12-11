@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>あなたの手取り計算｜会社員の資産形成ラボ</title>
 <style>
-:root{--navy:#1B2F5B;--navy2:#2C4478;--orange:#D85A30;--ink:#1a2540;--sub:#5F5E5A;--line:#D3D1C7;--bg:#F6F7FB;--cream:#FAEEDA;--cream-ink:#633806;--green:#06C755}
+:root{--navy:#1B2F5B;--navy2:#2C4478;--orange:#D85A30;--ink:#1a2540;--sub:#5F5E5A;--line:#D3D1C7;--bg:#F6F7FB;--cream:#FAEEDA;--cream-ink:#633806;--green:#06C755;--teal-bg:#E1F5EE;--teal-ink:#085041}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 .wrap{max-width:480px;margin:0 auto;padding:14px 14px 40px}
@@ -36,11 +36,31 @@ select{width:100%;font-size:16px;padding:8px 10px;border:1.5px solid #B4B2A9;bor
 .lg b{float:right;font-weight:700}
 .note{font-size:12px;color:var(--sub);margin-top:8px}
 .side{background:var(--cream);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--cream-ink)}
-.side h2{color:var(--cream-ink);font-size:17px;margin:0 0 4px}
+.side h2{color:var(--cream-ink);font-size:17px;margin:0}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .res div{background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--cream-ink)}
 .res b{display:block;font-size:20px;color:var(--ink)}
 .res .keep b{color:var(--orange)}
+.side,.goal,.mamori{position:relative}
+.tag{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;font-size:14px;margin-right:8px;vertical-align:2px}
+.tag-o{background:var(--orange);color:#fff}.tag-g{background:#0F6E56;color:#fff}
+.goal h2,.side h2,.mamori h2{display:inline}
+.goal{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-top:12px}
+.goal h2{font-size:17px;color:#fff;margin:0}
+.goalrow{margin-top:10px;font-size:15px;flex-wrap:wrap}
+.goalrow input{width:80px;font-size:18px;padding:4px 8px;text-align:center}
+.glb{font-size:12px;color:#B5D4F4;margin-top:8px}
+.gbig{font-size:20px;font-weight:700;margin-top:2px}
+.mamori{background:var(--teal-bg);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--teal-ink)}
+.mamori h2{font-size:17px;color:var(--teal-ink);margin:0}
+.res-g div{color:var(--teal-ink)}.res-g .keep b{color:#0F6E56}
+.furu{background:#fff;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
+.furu b{display:block;font-size:20px;color:var(--ink)}
+.furu span{display:block;color:var(--sub);margin-top:2px}
+.sum h2{font-size:16px}
+.sumrow,.sumtotal{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid #EDECE6;font-size:14px}
+.sumtotal{border-bottom:0;font-size:16px}
+.sumrow b{font-size:17px}.sumtotal b{font-size:26px;color:var(--orange)}
 details{margin-top:12px;font-size:13px;color:var(--sub)}
 details summary{cursor:pointer;color:var(--navy2)}
 .err{color:#A32D2D;font-size:13px;min-height:1em}
@@ -93,8 +113,16 @@ details summary{cursor:pointer;color:var(--navy2)}
   <div class="note" id="pull"></div>
 </div>
 
+<div class="goal">
+  <div class="tag">1</div><h2>あなたの目標は？</h2>
+  <div class="inrow goalrow">手取りを 月 <input id="goal" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="3"> 万円 ふやしたい</div>
+  <div class="glb">税金を引いても、それだけ残るには…</div>
+  <div class="gbig" id="goalNeed">—</div>
+  <div class="glb" id="goalNote"></div>
+</div>
+
 <div class="side">
-  <h2>副業でかせいだら、いくら残る？</h2>
+  <div class="tag tag-o">2</div><h2>攻め　かせぐ・経費を使う</h2>
   <div class="grid2">
     <div><label class="f" for="sideInc" style="color:var(--cream-ink)">副業の売上（月）</label>
       <div class="inrow"><input id="sideInc" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="5"><span class="unit">万円</span></div></div>
@@ -106,6 +134,29 @@ details summary{cursor:pointer;color:var(--navy2)}
     <div class="keep">手元に残る（1年）<b id="sideKeep">—</b></div>
   </div>
   <div class="note" style="color:var(--cream-ink)" id="sideNote"></div>
+</div>
+
+<div class="mamori">
+  <div class="tag tag-g">3</div><h2>守り　税金を減らす制度</h2>
+  <label class="f" for="ideco" style="color:var(--teal-ink)">iDeCo（個人型の確定拠出年金）に入れる額（月）</label>
+  <div class="inrow"><input id="ideco" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2"><span class="unit">万円</span></div>
+  <div class="res res-g">
+    <div>入れる額（1年）<b id="idecoYear">—</b></div>
+    <div class="keep">へる税金（1年）<b id="idecoSave">—</b></div>
+  </div>
+  <div class="note" style="color:var(--teal-ink)">入れたお金は、全部が所得から引かれ（所得控除）、そのぶん所得税と住民税が減ります。入れたお金は原則60歳まで引き出せません。入れられる上限は、勤め先の年金の制度でちがいます。</div>
+  <div class="furu">
+    ふるさと納税の上限のめやす（1年）<b id="furu">—</b>
+    <span>2,000円を引いた残りが、所得税と住民税から引かれる上限のめやすです（攻め・守りをしたあとの所得で計算）。</span>
+  </div>
+</div>
+
+<div class="card sum">
+  <h2>まとめ　攻め＋守りで、1年に</h2>
+  <div class="sumrow"><span>攻め：副業で手元に残る</span><b id="sumSeme">—</b></div>
+  <div class="sumrow"><span>守り：iDeCo でへる税金</span><b id="sumMamori">—</b></div>
+  <div class="sumtotal"><span>合わせて</span><b id="sumTotal">—</b></div>
+  <div class="note">iDeCo に入れたお金そのものは、別に老後のために積み立てられます。</div>
 </div>
 
 <details>
@@ -219,7 +270,7 @@ function socialIns(salary, age, pref){
 }
 
 function calc(p){
-  const s = p.salary, extra = p.sideProfit || 0;
+  const s = p.salary, extra = p.sideProfit || 0, koujo = p.koujo || 0;
   const si = socialIns(s, p.age, p.pref);
   const siTotal = si.health + si.pension + si.koyo;
 
@@ -227,19 +278,19 @@ function calc(p){
   const hai = p.spouse === "dep" ? pick(CONFIG.haigusha, goukei) : {shotoku: 0, jumin: 0, jinteki: 0};
 
   // 所得税
-  let dedS = siTotal + pick(CONFIG.kisoKojo, goukei).v + hai.shotoku;
+  let dedS = siTotal + koujo + pick(CONFIG.kisoKojo, goukei).v + hai.shotoku;
   dedS += p.kid16 * CONFIG.fuyo16.shotoku + p.kid19 * CONFIG.fuyo19.shotoku;
   const kazeiS = floor1000(Math.max(0, goukei - dedS));
   const shotoku = shotokuZei(kazeiS);
 
   // 住民税（所得割＋均等割）
-  let dedJ = siTotal + pick(CONFIG.juminKiso, goukei).v + hai.jumin;
+  let dedJ = siTotal + koujo + pick(CONFIG.juminKiso, goukei).v + hai.jumin;
   dedJ += p.kid16 * CONFIG.fuyo16.jumin + p.kid19 * CONFIG.fuyo19.jumin;
   const kazeiJ = floor1000(Math.max(0, goukei - dedJ));
   const family = (p.spouse === "dep" ? 1 : 0) + p.kid16 + p.kid19;
   const H = CONFIG.juminHikazei;
   const hikazei = family === 0 ? H.single : H.perPerson * (1 + family) + H.add;
-  let jumin = 0;
+  let jumin = 0, juminWari = 0;
   if (goukei > hikazei) {
     let wari = kazeiJ * CONFIG.juminRate;
     if (kazeiJ > 0 && goukei <= 25000000) {
@@ -247,10 +298,29 @@ function calc(p){
       const chosei = kazeiJ <= 2000000 ? Math.min(jinteki, kazeiJ) * 0.05 : Math.max(jinteki - (kazeiJ - 2000000), 50000) * 0.05;
       wari = Math.max(0, wari - chosei);
     }
-    jumin = floor100(wari) + CONFIG.juminKintou;
+    juminWari = floor100(wari);
+    jumin = juminWari + CONFIG.juminKintou;
   }
   const take = s - siTotal - shotoku - jumin;
-  return {si, siTotal, shotoku, jumin, take, kazeiS, kazeiJ};
+  const rate = kazeiS > 0 ? pick(CONFIG.shotokuTable, kazeiS).r : 0;
+  return {si, siTotal, shotoku, jumin, juminWari, rate, take, kazeiS, kazeiJ};
+}
+
+// ふるさと納税の上限のめやす（総務省のしくみ：住民税の特例分は所得割の2割まで）
+function furusatoMax(r){
+  if (r.juminWari <= 0) return 0;
+  return Math.floor(r.juminWari * 0.2 / (0.9 - r.rate * (1 + CONFIG.fukko)) + 2000);
+}
+
+// 税金を引いて goalYear 円残すのに要る、副業の1年のもうけ
+function needProfit(p, base, goalYear){
+  if (goalYear <= 0) return 0;
+  const t0 = base.shotoku + base.jumin;
+  for (let x = goalYear; x <= 100000000; x += 1000) {
+    const q = calc({...p, sideProfit: x});
+    if (x - (q.shotoku + q.jumin - t0) >= goalYear) return x;
+  }
+  return null;
 }
 
 /* ===== 画面 ===== */
@@ -297,13 +367,42 @@ function render(){
   $("sideNote").textContent = profit > 0
     ? "もうけ 1年 約" + man(profit) + "万円のうち、約" + Math.round(addTax / profit * 100) + "% が税金になります（業務委託など、給料ではない副業の場合）。"
     : "売上より経費が多いときは、税金はふえません。";
-  $("assume").innerHTML = "・ボーナスなしで、毎月同じ給料として計算しています。<br>・健康保険は協会けんぽの率です（健康保険組合の会社は少し変わります）。<br>・住民税は、この年の所得にかかる分（翌年の6月から払う分）です。<br>・ほかの控除（生命保険料・iDeCo・医療費・住宅ローンなど）は入れていません。";
+  if (profit > 0 && se > 0) {
+    const r3 = calc({...p, sideProfit: Math.round(si * 12 * 10000)});
+    const saved = (r3.shotoku + r3.jumin) - (r2.shotoku + r2.jumin);
+    $("sideNote").textContent += "経費 1年 約" + man(se * 12 * 10000) + "万円で、税金が 約" + man(saved) + "万円 へっています（仕事に本当に使ったお金だけが経費です）。";
+  }
+
+  // 1. 目標
+  const g = Math.max(0, parseFloat($("goal").value) || 0);
+  const need = needProfit(p, r, Math.round(g * 12 * 10000));
+  if (g === 0) { $("goalNeed").textContent = "目標の金額を入れてください"; $("goalNote").textContent = ""; }
+  else if (need === null) { $("goalNeed").textContent = "計算できる大きさをこえています"; $("goalNote").textContent = ""; }
+  else {
+    $("goalNeed").textContent = "副業で 月 約" + man(need / 12) + "万円 のもうけが必要";
+    $("goalNote").textContent = "（1年 約" + man(need) + "万円のもうけのうち、約" + man(need - g * 12 * 10000) + "万円が税金）";
+  }
+
+  // 3. 守り
+  const idecoYear = Math.round(Math.max(0, parseFloat($("ideco").value) || 0) * 12 * 10000);
+  const rAll = calc({...p, sideProfit: profit, koujo: idecoYear});
+  const mamori = (r2.shotoku + r2.jumin) - (rAll.shotoku + rAll.jumin);
+  $("idecoYear").textContent = "約" + man(idecoYear) + "万円";
+  $("idecoSave").textContent = "約" + man(mamori) + "万円";
+  $("furu").textContent = "約" + man(furusatoMax(rAll)) + "万円";
+
+  // まとめ
+  const seme = profit - addTax;
+  $("sumSeme").textContent = "約" + man(seme) + "万円";
+  $("sumMamori").textContent = "約" + man(mamori) + "万円";
+  $("sumTotal").textContent = "＋約" + man(seme + mamori) + "万円";
+  $("assume").innerHTML = "・ボーナスなしで、毎月同じ給料として計算しています。<br>・健康保険は協会けんぽの率です（健康保険組合の会社は少し変わります）。<br>・住民税は、この年の所得にかかる分（翌年の6月から払う分）です。<br>・副業は、給料ではない副業（業務委託など）のもうけとして計算しています。<br>・ほかの控除（生命保険料・医療費・住宅ローンなど）は入れていません。";
 }
 
 function init(){
   $("ruleLabel").textContent = CONFIG.ruleLabel;
   setupChips(); setupSelects();
-  ["inc","pref","kid16","kid19","sideInc","sideExp"].forEach(id => $(id).addEventListener("input", render));
+  ["inc","pref","kid16","kid19","sideInc","sideExp","goal","ideco"].forEach(id => $(id).addEventListener("input", render));
   render();
 }
 init();
