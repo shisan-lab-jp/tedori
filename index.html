@@ -41,8 +41,6 @@ select{width:100%;font-size:16px;padding:8px 10px;border:1.5px solid #B4B2A9;bor
 .res div{background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--cream-ink)}
 .res b{display:block;font-size:20px;color:var(--ink)}
 .res .keep b{color:var(--orange)}
-.cta{display:block;background:var(--green);color:#fff;text-decoration:none;text-align:center;font-weight:700;font-size:16px;border-radius:12px;padding:14px;margin-top:14px}
-.cta small{display:block;font-weight:400;font-size:12px}
 details{margin-top:12px;font-size:13px;color:var(--sub)}
 details summary{cursor:pointer;color:var(--navy2)}
 .err{color:#A32D2D;font-size:13px;min-height:1em}
@@ -110,8 +108,6 @@ details summary{cursor:pointer;color:var(--navy2)}
   <div class="note" style="color:var(--cream-ink)" id="sideNote"></div>
 </div>
 
-<a class="cta" id="cta" href="#">LINE で「税金を減らす方法」を受けとる<small id="ctaSub">トークに「講座」と送ってください</small></a>
-
 <details>
   <summary>この計算の前提</summary>
   <div id="assume"></div>
@@ -128,8 +124,6 @@ details summary{cursor:pointer;color:var(--navy2)}
 /* ===== 毎年ここだけ直す（数字の出どころは README.md） ===== */
 const CONFIG = {
   ruleLabel: "いまのルール（2026年）で計算",
-  lineUrl: "https://lin.ee/ZLTqMye",
-  lineWord: "講座",
   // 給与所得控除の最低額（所得税は令和8・9年分、住民税は令和9・10年度分。本則69万＋特例5万）
   // 給与所得は、収入660万円未満は国の表（4,000円きざみ）、それ以上は式で出す。所得税も住民税も同じ
   kyuyoMin: 740000,
@@ -308,8 +302,6 @@ function render(){
 
 function init(){
   $("ruleLabel").textContent = CONFIG.ruleLabel;
-  $("cta").href = CONFIG.lineUrl;
-  $("ctaSub").textContent = "トークに「" + CONFIG.lineWord + "」と送ってください";
   setupChips(); setupSelects();
   ["inc","pref","kid16","kid19","sideInc","sideExp"].forEach(id => $(id).addEventListener("input", render));
   render();
