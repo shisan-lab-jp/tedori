@@ -2,173 +2,300 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>あなたの手取り計算｜会社員の資産形成ラボ</title>
+<meta name="theme-color" content="#1B2F5B">
+<title>あなたの手取り診断｜会社員の資産形成ラボ</title>
 <style>
-:root{--navy:#1B2F5B;--navy2:#2C4478;--orange:#D85A30;--ink:#1a2540;--sub:#5F5E5A;--line:#D3D1C7;--bg:#F6F7FB;--cream:#FAEEDA;--cream-ink:#633806;--green:#06C755;--teal-bg:#E1F5EE;--teal-ink:#085041}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
-.wrap{max-width:480px;margin:0 auto;padding:14px 14px 40px}
-.head{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px}
-.head small{display:block;color:#B5D4F4;font-size:12px}
-.head h1{margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:.02em}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
-.card h2{font-size:16px;margin:0 0 8px;color:var(--navy)}
-label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
-.inrow{display:flex;align-items:center;gap:8px}
-input[type=number]{width:100%;font-size:20px;padding:8px 10px;border:1.5px solid #B4B2A9;border-radius:10px;color:var(--ink);background:#fff}
-input[type=number]:focus{outline:none;border-color:var(--navy2)}
-.unit{font-size:16px;white-space:nowrap}
-select{width:100%;font-size:16px;padding:8px 10px;border:1.5px solid #B4B2A9;border-radius:10px;background:#fff;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1.5px solid #B4B2A9;border-radius:999px;padding:6px 12px;font-size:14px;background:#fff;color:var(--ink);cursor:pointer}
-.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.big{text-align:center;margin:4px 0}
-.big .lb{font-size:13px;color:var(--sub)}
-.big .num{font-size:44px;font-weight:700;color:var(--orange);line-height:1.15}
-.big .num span{font-size:18px}
-.big .mo{font-size:14px;color:var(--sub)}
-.bar{display:flex;height:18px;border-radius:5px;overflow:hidden;margin:12px 0 6px}
-.lg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
-.lg b{float:right;font-weight:700}
-.note{font-size:12px;color:var(--sub);margin-top:8px}
-.side{background:var(--cream);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--cream-ink)}
-.side h2{color:var(--cream-ink);font-size:17px;margin:0}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.res div{background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--cream-ink)}
-.res b{display:block;font-size:20px;color:var(--ink)}
-.res .keep b{color:var(--orange)}
-.side,.goal,.mamori{position:relative}
-.tag{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;font-size:14px;margin-right:8px;vertical-align:2px}
-.tag-o{background:var(--orange);color:#fff}.tag-g{background:#0F6E56;color:#fff}
-.goal h2,.side h2,.mamori h2{display:inline}
-.goal{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-top:12px}
-.goal h2{font-size:17px;color:#fff;margin:0}
-.goalrow{margin-top:10px;font-size:15px;flex-wrap:wrap}
-.goalrow input{width:80px;font-size:18px;padding:4px 8px;text-align:center}
-.glb{font-size:12px;color:#B5D4F4;margin-top:8px}
-.gbig{font-size:20px;font-weight:700;margin-top:2px}
-.mamori{background:var(--teal-bg);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--teal-ink)}
-.mamori h2{font-size:17px;color:var(--teal-ink);margin:0}
-.res-g div{color:var(--teal-ink)}.res-g .keep b{color:#0F6E56}
-.furu{background:#fff;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
-.furu b{display:block;font-size:20px;color:var(--ink)}
-.furu span{display:block;color:var(--sub);margin-top:2px}
-.sum h2{font-size:16px}
-.sumrow,.sumtotal{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid #EDECE6;font-size:14px}
-.sumtotal{border-bottom:0;font-size:16px}
-.sumrow b{font-size:17px}.sumtotal b{font-size:26px;color:var(--orange)}
-details{margin-top:12px;font-size:13px;color:var(--sub)}
+:root{--navy:#1B2F5B;--navy2:#2C4478;--navy-soft:#B5D4F4;--orange:#D85A30;--gold:#FAC775;--ink:#1a2540;--sub:#66655F;--line:#E3E6EE;--bg:#F4F6FB;--cream:#FFF4E6;--cream-ink:#633806;--teal:#0F6E56;--teal-bg:#E6F6F0;--teal-ink:#085041;--sky:#85B7EB;--amber:#EF9F27;--salmon:#F0997B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
+.screen{display:none;animation:fadeup .35s ease both}
+.screen.on{display:block}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.screen{animation:none}}
+.brand{font-size:12px;color:var(--navy-soft);letter-spacing:.05em}
+/* スタート */
+.hero{background:var(--navy);color:#fff;padding:28px 22px 64px;border-radius:0 0 28px 28px}
+.hero h1{font-size:30px;line-height:1.35;margin:8px 0 10px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:0;color:#DCE6F5;font-size:15px}
+.learn{background:#fff;margin:-40px 16px 0;border-radius:20px;padding:18px;border:1px solid var(--line)}
+.learn h2{font-size:14px;color:var(--sub);margin:0 0 10px;font-weight:600}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.ic{flex:0 0 40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:22px;height:22px}
+.li b{display:block;font-size:15px}
+.li span{font-size:13px;color:var(--sub)}
+.cta{display:block;width:calc(100% - 32px);margin:18px 16px 0;background:var(--orange);color:#fff;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;letter-spacing:.03em}
+.cta:active{transform:scale(.98)}
+.small{font-size:12px;color:var(--sub);text-align:center;margin:10px 16px 0}
+/* 質問 */
+.qtop{padding:18px 18px 0}
+.bar4{display:flex;gap:6px}
+.bar4 i{flex:1;height:6px;border-radius:3px;background:#D9DCE5;transition:background .3s}
+.bar4 i.on{background:var(--orange)}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--sub)}
+.back{background:none;border:0;color:var(--navy2);font-size:14px;padding:4px 0}
+.q{display:none;padding:8px 18px 24px}
+.q.on{display:block;animation:fadeup .3s ease both}
+.q h2{font-size:23px;line-height:1.4;margin:6px 0 4px;font-weight:800}
+.q .hint{font-size:13px;color:var(--sub);margin:0 0 18px}
+.bignum{text-align:center;margin:10px 0 4px}
+.bignum input{width:170px;font-size:48px;font-weight:800;text-align:center;border:0;border-bottom:3px solid var(--line);background:transparent;color:var(--ink);padding:0;font-family:inherit}
+.bignum input:focus{outline:none;border-color:var(--orange)}
+.bignum span{font-size:20px;font-weight:700;margin-left:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:14px 0 2px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--orange) var(--p,30%),#DDE1EA var(--p,30%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#DDE1EA}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--orange)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--orange);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--orange)}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;font-size:17px;font-weight:600;transition:border-color .2s,background .2s}
+.opt small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.opt::after{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #C7CBD6;flex:0 0 20px}
+.opt.on{border-color:var(--navy);background:#EEF2FA}
+.opt.on::after{border:6px solid var(--navy)}
+select{width:100%;font-size:18px;padding:14px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-family:inherit}
+.lbl{font-size:14px;font-weight:600;margin:18px 0 8px}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kids select{font-size:16px;padding:12px}
+.next{display:block;width:100%;margin-top:22px;background:var(--navy);color:#fff;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700}
+.next.orange{background:var(--orange)}
+/* 結果 */
+.rhead{background:var(--navy);color:#fff;padding:22px 20px 70px;border-radius:0 0 28px 28px}
+.rhead .t{font-size:13px;color:var(--navy-soft)}
+.rhead .lab{font-size:15px;margin-top:10px}
+.rhead .num{font-size:52px;font-weight:800;color:var(--gold);line-height:1.1;letter-spacing:-.01em}
+.rhead .num small{font-size:20px;margin-left:2px}
+.rhead .mo{font-size:14px;color:#DCE6F5}
+.cond{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:#DCE6F5}
+.cond button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 16px 0}
+.card.lift{margin-top:-52px}
+.donutrow{display:flex;align-items:center;gap:14px}
+.donut{flex:0 0 132px;height:132px;position:relative}
+.donut svg{width:132px;height:132px;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:5.5;transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .c small{font-size:11px;color:var(--sub)}
+.donut .c b{font-size:24px;color:var(--orange);line-height:1.1}
+.legend{flex:1;font-size:13px}
+.legend div{display:flex;align-items:center;padding:4px 0;border-bottom:1px solid #F0F1F5}
+.legend div:last-child{border-bottom:0}
+.legend i{width:10px;height:10px;border-radius:3px;margin-right:6px;flex:0 0 10px}
+.legend b{margin-left:auto;font-size:14px}
+.pull{font-size:12px;color:var(--sub);margin-top:10px;text-align:center}
+.adj{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.adj .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub)}
+.adj .row b{font-size:20px;color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 16px 0;background:#E6E9F1;border-radius:14px;padding:4px}
+.tab{border:0;background:transparent;border-radius:11px;padding:10px 4px;font-size:15px;font-weight:700;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:5px}
+.tab svg{width:16px;height:16px}
+.tab.on{background:#fff;color:var(--ink)}
+.panel{display:none;margin:10px 16px 0;border-radius:20px;padding:18px 16px}
+.panel.on{display:block;animation:fadeup .3s ease both}
+.panel h3{margin:0;font-size:18px;font-weight:800}
+.panel .lead{font-size:13px;margin:2px 0 12px}
+.p-goal{background:var(--navy);color:#fff}.p-goal .lead{color:var(--navy-soft)}
+.p-seme{background:var(--cream);color:var(--cream-ink)}
+.p-mamori{background:var(--teal-bg);color:var(--teal-ink)}
+.inl{display:flex;align-items:center;gap:8px;font-size:16px;flex-wrap:wrap}
+.inl input,.two input{width:84px;font-size:22px;font-weight:700;text-align:center;padding:6px;border:2px solid rgba(0,0,0,.12);border-radius:12px;color:var(--ink);background:#fff;font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{font-size:12px;display:block;margin-bottom:4px}
+.two .inl{font-size:14px}
+.ans{background:rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-top:14px}
+.ans small{display:block;font-size:12px;opacity:.85}
+.ans b{display:block;font-size:21px;line-height:1.35}
+.ans b em{font-style:normal;color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pair div{background:#fff;border-radius:14px;padding:10px;text-align:center;font-size:12px}
+.pair b{display:block;font-size:22px;color:var(--ink)}
+.pair .hl b{color:var(--orange)}
+.p-mamori .pair .hl b{color:var(--teal)}
+.pnote{font-size:12px;margin-top:10px;line-height:1.7}
+.furu{background:#fff;border-radius:14px;padding:12px;margin-top:12px;font-size:12px;color:var(--sub)}
+.furu b{display:block;font-size:22px;color:var(--ink)}
+.sum{margin:12px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.sum h3{margin:0 0 6px;font-size:16px}
+.srow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0F1F5;font-size:14px}
+.srow b{font-size:17px}
+.stot{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px}
+.stot b{font-size:30px;color:var(--orange);font-weight:800}
+.foot{font-size:11px;color:var(--sub);margin:18px 18px 0;line-height:1.8}
+details{margin:14px 18px 0;font-size:13px;color:var(--sub)}
 details summary{cursor:pointer;color:var(--navy2)}
-.err{color:#A32D2D;font-size:13px;min-height:1em}
-.foot{font-size:11px;color:var(--sub);margin-top:16px;line-height:1.7}
+.dock{position:sticky;bottom:0;margin-top:18px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(244,246,251,0),var(--bg) 30%)}
+.dock div{background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.dock b{font-size:22px;color:var(--gold)}
+.err{color:#A32D2D;font-size:13px;text-align:center;min-height:1.2em;margin-top:4px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
 
-<div class="head">
-  <small id="ruleLabel">いまのルール（2026年）で計算</small>
-  <h1>あなたの手取り計算</h1>
-</div>
+<!-- スタート -->
+<section class="screen on" id="sStart">
+  <div class="hero">
+    <div class="brand">会社員の資産形成ラボ</div>
+    <h1>あなたの手取り、<br><em>いくら？</em></h1>
+    <p>4つの質問に答えるだけ。<span id="ruleLabel">いまのルール（2026年）</span>で計算します。</p>
+  </div>
+  <div class="learn">
+    <h2>わかること</h2>
+    <div class="li"><div class="ic" style="background:#EEF2FA"><svg viewBox="0 0 24 24" fill="none" stroke="#1B2F5B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><div><b>手取りと、引かれるお金</b><span>社会保険・所得税・住民税の内わけ</span></div></div>
+    <div class="li"><div class="ic" style="background:#FFF4E6"><svg viewBox="0 0 24 24" fill="none" stroke="#D85A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></div><div><b>攻め：副業でいくら残る？</b><span>目標の金額から、必要なもうけも逆算</span></div></div>
+    <div class="li"><div class="ic" style="background:#E6F6F0"><svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><div><b>守り：税金をいくら減らせる？</b><span>iDeCo・ふるさと納税のめやす</span></div></div>
+  </div>
+  <button class="cta" id="startBtn">診断をはじめる</button>
+  <p class="small">入れた数字は、このスマホの中だけで計算します。どこにも送られません。</p>
+</section>
 
-<div class="card">
-  <label class="f" for="inc">年収（額面・ボーナスこみ）</label>
-  <div class="inrow"><input id="inc" type="number" inputmode="decimal" min="0" max="5000" step="1" value="600"><span class="unit">万円</span></div>
-  <div class="err" id="incErr"></div>
-
-  <label class="f">年齢</label>
-  <div class="chips" data-name="age">
-    <button class="chip on" data-v="u40">40歳未満</button>
-    <button class="chip" data-v="40s">40〜64歳</button>
-    <button class="chip" data-v="65">65歳以上</button>
+<!-- 質問 -->
+<section class="screen" id="sQ">
+  <div class="qtop">
+    <div class="bar4" id="bar4"><i></i><i></i><i></i><i></i></div>
+    <div class="qnav"><button class="back" id="backBtn">← もどる</button><span id="qNo">質問 1／4</span></div>
   </div>
 
-  <label class="f" for="pref">住んでいる・勤めている都道府県（健康保険の率）</label>
-  <select id="pref"></select>
-
-  <label class="f">配偶者（夫・妻）</label>
-  <div class="chips" data-name="spouse">
-    <button class="chip on" data-v="none">いない・共働き</button>
-    <button class="chip" data-v="dep">いる（収入なし・パート少し）</button>
+  <div class="q" data-q="1">
+    <h2>年収を教えてください</h2>
+    <p class="hint">ボーナスこみ・税金が引かれる前の金額（額面）</p>
+    <div class="bignum"><input id="inc" type="number" inputmode="numeric" min="1" max="5000" step="1" value="600"><span>万円</span></div>
+    <input type="range" id="incR" min="100" max="2000" step="10" value="600" aria-label="年収">
+    <div class="scale"><span>100万</span><span>1000万</span><span>2000万</span></div>
+    <div class="err" id="incErr"></div>
+    <button class="next" data-next>次へ</button>
   </div>
 
-  <div class="grid2">
-    <div><label class="f" for="kid16">16〜18歳の子</label><select id="kid16"></select></div>
-    <div><label class="f" for="kid19">19〜22歳の子</label><select id="kid19"></select></div>
+  <div class="q" data-q="2">
+    <h2>年齢を教えてください</h2>
+    <p class="hint">40歳から、介護保険料がかかります</p>
+    <div class="opts" data-name="age">
+      <button class="opt on" data-v="u40">40歳未満</button>
+      <button class="opt" data-v="40s">40〜64歳</button>
+      <button class="opt" data-v="65">65歳以上</button>
+    </div>
   </div>
-</div>
 
-<div class="card" id="result">
-  <div class="big">
-    <div class="lb">1年の手取り</div>
-    <div class="num" id="take">—</div>
+  <div class="q" data-q="3">
+    <h2>お勤め先のある都道府県は？</h2>
+    <p class="hint">健康保険（協会けんぽ）の率が、県ごとにちがいます</p>
+    <select id="pref" aria-label="都道府県"></select>
+    <button class="next" data-next>次へ</button>
+  </div>
+
+  <div class="q" data-q="4">
+    <h2>家族を教えてください</h2>
+    <p class="hint">税金が減る控除に使います</p>
+    <div class="opts" data-name="spouse">
+      <button class="opt on" data-v="none">配偶者はいない・共働き</button>
+      <button class="opt" data-v="dep"><span>配偶者を養っている<small>収入なし、またはパートで年136万円まで</small></span></button>
+    </div>
+    <div class="lbl">養っている子ども</div>
+    <div class="kids">
+      <div><div class="hint" style="margin:0 0 4px">16〜18歳</div><select id="kid16" aria-label="16〜18歳の子"></select></div>
+      <div><div class="hint" style="margin:0 0 4px">19〜22歳</div><select id="kid19" aria-label="19〜22歳の子"></select></div>
+    </div>
+    <button class="next orange" id="showResult">結果を見る</button>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section class="screen" id="sResult">
+  <div class="rhead">
+    <div class="t">あなたのお金の診断結果</div>
+    <div class="lab">1年の手取り</div>
+    <div class="num"><span id="take">0</span><small>万円</small></div>
     <div class="mo" id="takeMo"></div>
+    <div class="cond"><span id="condText"></span><button id="editBtn">条件を変える</button></div>
   </div>
-  <div class="bar" id="bar"></div>
-  <div class="lg" id="legend"></div>
-  <div class="note" id="pull"></div>
-</div>
 
-<div class="goal">
-  <div class="tag">1</div><h2>あなたの目標は？</h2>
-  <div class="inrow goalrow">手取りを 月 <input id="goal" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="3"> 万円 ふやしたい</div>
-  <div class="glb">税金を引いても、それだけ残るには…</div>
-  <div class="gbig" id="goalNeed">—</div>
-  <div class="glb" id="goalNote"></div>
-</div>
-
-<div class="side">
-  <div class="tag tag-o">2</div><h2>攻め　かせぐ・経費を使う</h2>
-  <div class="grid2">
-    <div><label class="f" for="sideInc" style="color:var(--cream-ink)">副業の売上（月）</label>
-      <div class="inrow"><input id="sideInc" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="5"><span class="unit">万円</span></div></div>
-    <div><label class="f" for="sideExp" style="color:var(--cream-ink)">そのための経費（月）</label>
-      <div class="inrow"><input id="sideExp" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="0"><span class="unit">万円</span></div></div>
+  <div class="card lift">
+    <div class="donutrow">
+      <div class="donut">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="15.9155" stroke="#EEF0F5"/>
+          <circle id="d0" cx="21" cy="21" r="15.9155" stroke="#1B2F5B" stroke-dasharray="0 100"/>
+          <circle id="d1" cx="21" cy="21" r="15.9155" stroke="#85B7EB" stroke-dasharray="0 100"/>
+          <circle id="d2" cx="21" cy="21" r="15.9155" stroke="#EF9F27" stroke-dasharray="0 100"/>
+          <circle id="d3" cx="21" cy="21" r="15.9155" stroke="#F0997B" stroke-dasharray="0 100"/>
+        </svg>
+        <div class="c"><small>手取りは</small><b id="pct">0%</b></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="pull" id="pull"></div>
+    <div class="adj">
+      <div class="row"><span>年収を動かして試す</span><b><span id="incShow">600</span>万円</b></div>
+      <input type="range" id="incR2" min="100" max="2000" step="10" value="600" aria-label="年収を動かす">
+    </div>
   </div>
-  <div class="res">
-    <div>ふえる税金（1年）<b id="sideTax">—</b></div>
-    <div class="keep">手元に残る（1年）<b id="sideKeep">—</b></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>目標</button>
+    <button class="tab" data-tab="seme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/></svg>攻め</button>
+    <button class="tab" data-tab="mamori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>守り</button>
   </div>
-  <div class="note" style="color:var(--cream-ink)" id="sideNote"></div>
-</div>
 
-<div class="mamori">
-  <div class="tag tag-g">3</div><h2>守り　税金を減らす制度</h2>
-  <label class="f" for="ideco" style="color:var(--teal-ink)">iDeCo（個人型の確定拠出年金）に入れる額（月）</label>
-  <div class="inrow"><input id="ideco" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2"><span class="unit">万円</span></div>
-  <div class="res res-g">
-    <div>入れる額（1年）<b id="idecoYear">—</b></div>
-    <div class="keep">へる税金（1年）<b id="idecoSave">—</b></div>
+  <div class="panel p-goal on" data-panel="goal">
+    <h3>いくら、ふやしたい？</h3>
+    <p class="lead">税金を引いたあとに残る金額で考えます</p>
+    <div class="inl">手取りを 月 <input id="goal" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="3"> 万円 ふやしたい</div>
+    <div class="ans"><small>それだけ残すには</small><b id="goalNeed">—</b><small id="goalNote"></small></div>
   </div>
-  <div class="note" style="color:var(--teal-ink)">入れたお金は、全部が所得から引かれ（所得控除）、そのぶん所得税と住民税が減ります。入れたお金は原則60歳まで引き出せません。入れられる上限は、勤め先の年金の制度でちがいます。</div>
-  <div class="furu">
-    ふるさと納税の上限のめやす（1年）<b id="furu">—</b>
-    <span>2,000円を引いた残りが、所得税と住民税から引かれる上限のめやすです（攻め・守りをしたあとの所得で計算）。</span>
+
+  <div class="panel p-seme" data-panel="seme">
+    <h3>攻め　かせぐ・経費を使う</h3>
+    <p class="lead">業務委託など、給料ではない副業の場合</p>
+    <div class="two">
+      <div><label for="sideInc">副業の売上（月）</label><div class="inl"><input id="sideInc" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="5">万円</div></div>
+      <div><label for="sideExp">そのための経費（月）</label><div class="inl"><input id="sideExp" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="0">万円</div></div>
+    </div>
+    <div class="pair">
+      <div>ふえる税金（1年）<b id="sideTax">—</b></div>
+      <div class="hl">手元に残る（1年）<b id="sideKeep">—</b></div>
+    </div>
+    <div class="pnote" id="sideNote"></div>
   </div>
-</div>
 
-<div class="card sum">
-  <h2>まとめ　攻め＋守りで、1年に</h2>
-  <div class="sumrow"><span>攻め：副業で手元に残る</span><b id="sumSeme">—</b></div>
-  <div class="sumrow"><span>守り：iDeCo でへる税金</span><b id="sumMamori">—</b></div>
-  <div class="sumtotal"><span>合わせて</span><b id="sumTotal">—</b></div>
-  <div class="note">iDeCo に入れたお金そのものは、別に老後のために積み立てられます。</div>
-</div>
+  <div class="panel p-mamori" data-panel="mamori">
+    <h3>守り　税金を減らす制度</h3>
+    <p class="lead">iDeCo（個人型の確定拠出年金）に入れる額</p>
+    <div class="inl">月 <input id="ideco" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2"> 万円</div>
+    <div class="pair">
+      <div>入れる額（1年）<b id="idecoYear">—</b></div>
+      <div class="hl">へる税金（1年）<b id="idecoSave">—</b></div>
+    </div>
+    <div class="pnote">入れたお金は全部が所得から引かれ（所得控除）、そのぶん所得税と住民税が減ります。原則60歳まで引き出せません。入れられる上限は、勤め先の年金の制度でちがいます。</div>
+    <div class="furu">ふるさと納税の上限のめやす（1年）<b id="furu">—</b>2,000円を引いた残りが、所得税と住民税から引かれる上限のめやす（攻め・守りをしたあとの所得で計算）</div>
+  </div>
 
-<details>
-  <summary>この計算の前提</summary>
-  <div id="assume"></div>
-</details>
+  <div class="sum">
+    <h3>まとめ　攻め＋守りで、1年に</h3>
+    <div class="srow"><span>攻め：副業で手元に残る</span><b id="sumSeme">—</b></div>
+    <div class="srow"><span>守り：iDeCo でへる税金</span><b id="sumMamori">—</b></div>
+    <div class="stot"><span>合わせて</span><b id="sumTotal">—</b></div>
+    <div class="pull" style="text-align:left">iDeCo に入れたお金そのものは、別に老後のために積み立てられます。</div>
+  </div>
 
-<div class="foot">
-  ※金額は目安です。会社の健康保険組合・ボーナスの回数・前の年の所得・住んでいる町などで変わります。<br>
-  ※一般的なしくみをもとにした計算で、一人ひとりへのアドバイスではありません。<br>
-  会社員の資産形成ラボ
-</div>
+  <details>
+    <summary>この計算の前提</summary>
+    <div id="assume"></div>
+  </details>
+  <div class="foot">
+    ※金額は目安です。会社の健康保険組合・ボーナスの回数・前の年の所得・住んでいる町などで変わります。<br>
+    ※一般的なしくみをもとにした計算で、一人ひとりへのアドバイスではありません。<br>
+    会社員の資産形成ラボ
+  </div>
+  <div class="dock"><div><span>攻め＋守りで 1年に</span><b id="dockTotal">—</b></div></div>
+</section>
 </div>
 
 <script>
@@ -323,68 +450,82 @@ function needProfit(p, base, goalYear){
   return null;
 }
 
+
 /* ===== 画面 ===== */
 const $ = id => document.getElementById(id);
-const state = {age: "u40", spouse: "none"};
+const S = {inc: 600, age: "u40", pref: "東京都", spouse: "none", kid16: 0, kid19: 0, goal: 3, sideInc: 5, sideExp: 0, ideco: 2, step: 1};
 const man = x => (Math.round(x / 1000) / 10).toLocaleString("ja-JP", {maximumFractionDigits: 1});
+const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
+const AGE = {u40: "40歳未満", "40s": "40〜64歳", "65": "65歳以上"};
 
-function setupChips(){
-  document.querySelectorAll(".chips").forEach(g => {
-    g.addEventListener("click", e => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      g.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
-      state[g.dataset.name] = b.dataset.v; render();
-    });
-  });
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); }
+function goStep(n){
+  S.step = n;
+  document.querySelectorAll(".q").forEach(q => q.classList.toggle("on", +q.dataset.q === n));
+  document.querySelectorAll("#bar4 i").forEach((b, i) => b.classList.toggle("on", i < n));
+  $("qNo").textContent = "質問 " + n + "／4";
+  show("sQ");
 }
-function setupSelects(){
-  const pref = $("pref");
-  Object.keys(CONFIG.kenpo).forEach(k => { const o = document.createElement("option"); o.value = o.textContent = k; pref.appendChild(o); });
-  pref.value = "東京都";
-  ["kid16","kid19"].forEach(id => { for (let i=0;i<=4;i++){ const o=document.createElement("option"); o.value=i; o.textContent = i + "人"; $(id).appendChild(o);} });
+function paintRange(r){ r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min) * 100) + "%"); }
+function setInc(v, from){
+  S.inc = v;
+  if (from !== "inc") $("inc").value = v;
+  [$("incR"), $("incR2")].forEach(r => { if (r !== from) r.value = Math.min(2000, Math.max(100, v)); paintRange(r); });
+  $("incShow").textContent = v.toLocaleString("ja-JP");
 }
+
+const anim = new Map();
+function countTo(el, to, fmt){
+  const from = anim.get(el) ?? 0, t0 = performance.now(), dur = 600;
+  anim.set(el, to);
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function params(){ return {salary: Math.round(S.inc * 10000), age: S.age, pref: S.pref, spouse: S.spouse, kid16: S.kid16, kid19: S.kid19}; }
 
 function render(){
-  const v = parseFloat($("inc").value);
-  if (!(v > 0) || v > 5000) { $("incErr").textContent = "年収を 1〜5000 万円で入れてください"; return; }
-  $("incErr").textContent = "";
-  const p = {salary: Math.round(v * 10000), age: state.age, pref: $("pref").value, spouse: state.spouse,
-             kid16: +$("kid16").value, kid19: +$("kid19").value};
-  const r = calc(p);
-  $("take").innerHTML = "約" + man(r.take) + "<span>万円</span>";
+  const p = params(), r = calc(p);
+  countTo($("take"), r.take / 10000, v => v.toLocaleString("ja-JP", {minimumFractionDigits: 1, maximumFractionDigits: 1}));
   $("takeMo").textContent = "12か月でわると 月 約" + man(r.take / 12) + "万円";
+  const fam = [S.spouse === "dep" ? "配偶者あり" : "", S.kid16 ? "16〜18歳の子" + S.kid16 + "人" : "", S.kid19 ? "19〜22歳の子" + S.kid19 + "人" : ""].filter(Boolean).join("・") || "独身・共働き";
+  $("condText").textContent = "年収" + S.inc + "万・" + AGE[S.age] + "・" + S.pref + "・" + fam;
+
   const parts = [["手取り", r.take, "#1B2F5B"], ["社会保険", r.siTotal, "#85B7EB"], ["所得税", r.shotoku, "#EF9F27"], ["住民税", r.jumin, "#F0997B"]];
-  $("bar").innerHTML = parts.map(([, x, c]) => `<div style="width:${Math.max(0, x / p.salary * 100)}%;background:${c}"></div>`).join("");
+  let off = 0;
+  parts.forEach(([, x], i) => { const pc = Math.max(0, x / p.salary * 100); const c = $("d" + i); c.style.strokeDasharray = pc + " " + (100 - pc); c.style.strokeDashoffset = -off; off += pc; });
+  countTo($("pct"), r.take / p.salary * 100, v => Math.round(v) + "%");
   $("legend").innerHTML = parts.map(([n, x, c]) => `<div><i style="background:${c}"></i>${n}<b>${man(x)}万</b></div>`).join("");
   $("pull").textContent = "引かれるお金は 1年で 約" + man(p.salary - r.take) + "万円（額面の " + Math.round((p.salary - r.take) / p.salary * 100) + "%）";
 
-  const si = Math.max(0, parseFloat($("sideInc").value) || 0), se = Math.max(0, parseFloat($("sideExp").value) || 0);
+  // 攻め
+  const si = num("sideInc", 0), se = num("sideExp", 0);
   const profit = Math.max(0, Math.round((si - se) * 12 * 10000));
   const r2 = calc({...p, sideProfit: profit});
   const addTax = (r2.shotoku + r2.jumin) - (r.shotoku + r.jumin);
   $("sideTax").textContent = "約" + man(addTax) + "万円";
   $("sideKeep").textContent = "約" + man(profit - addTax) + "万円";
-  $("sideNote").textContent = profit > 0
-    ? "もうけ 1年 約" + man(profit) + "万円のうち、約" + Math.round(addTax / profit * 100) + "% が税金になります（業務委託など、給料ではない副業の場合）。"
+  let note = profit > 0
+    ? "もうけ1年 約" + man(profit) + "万円のうち、約" + Math.round(addTax / profit * 100) + "%が税金になります。"
     : "売上より経費が多いときは、税金はふえません。";
   if (profit > 0 && se > 0) {
     const r3 = calc({...p, sideProfit: Math.round(si * 12 * 10000)});
-    const saved = (r3.shotoku + r3.jumin) - (r2.shotoku + r2.jumin);
-    $("sideNote").textContent += "経費 1年 約" + man(se * 12 * 10000) + "万円で、税金が 約" + man(saved) + "万円 へっています（仕事に本当に使ったお金だけが経費です）。";
+    note += "経費1年 約" + man(se * 12 * 10000) + "万円で、税金が約" + man((r3.shotoku + r3.jumin) - (r2.shotoku + r2.jumin)) + "万円へっています（仕事に本当に使ったお金だけが経費です）。";
   }
+  $("sideNote").textContent = note;
 
-  // 1. 目標
-  const g = Math.max(0, parseFloat($("goal").value) || 0);
+  // 目標
+  const g = num("goal", 0);
   const need = needProfit(p, r, Math.round(g * 12 * 10000));
   if (g === 0) { $("goalNeed").textContent = "目標の金額を入れてください"; $("goalNote").textContent = ""; }
   else if (need === null) { $("goalNeed").textContent = "計算できる大きさをこえています"; $("goalNote").textContent = ""; }
   else {
-    $("goalNeed").textContent = "副業で 月 約" + man(need / 12) + "万円 のもうけが必要";
-    $("goalNote").textContent = "（1年 約" + man(need) + "万円のもうけのうち、約" + man(need - g * 12 * 10000) + "万円が税金）";
+    $("goalNeed").innerHTML = "副業で 月 <em>約" + man(need / 12) + "万円</em> のもうけ";
+    $("goalNote").textContent = "1年 約" + man(need) + "万円のもうけのうち、約" + man(need - g * 12 * 10000) + "万円が税金";
   }
 
-  // 3. 守り
-  const idecoYear = Math.round(Math.max(0, parseFloat($("ideco").value) || 0) * 12 * 10000);
+  // 守り
+  const idecoYear = Math.round(num("ideco", 0) * 12 * 10000);
   const rAll = calc({...p, sideProfit: profit, koujo: idecoYear});
   const mamori = (r2.shotoku + r2.jumin) - (rAll.shotoku + rAll.jumin);
   $("idecoYear").textContent = "約" + man(idecoYear) + "万円";
@@ -392,18 +533,52 @@ function render(){
   $("furu").textContent = "約" + man(furusatoMax(rAll)) + "万円";
 
   // まとめ
-  const seme = profit - addTax;
+  const seme = profit - addTax, tot = seme + mamori;
   $("sumSeme").textContent = "約" + man(seme) + "万円";
   $("sumMamori").textContent = "約" + man(mamori) + "万円";
-  $("sumTotal").textContent = "＋約" + man(seme + mamori) + "万円";
+  $("sumTotal").textContent = "＋約" + man(tot) + "万円";
+  $("dockTotal").textContent = "＋約" + man(tot) + "万円";
+
   $("assume").innerHTML = "・ボーナスなしで、毎月同じ給料として計算しています。<br>・健康保険は協会けんぽの率です（健康保険組合の会社は少し変わります）。<br>・住民税は、この年の所得にかかる分（翌年の6月から払う分）です。<br>・副業は、給料ではない副業（業務委託など）のもうけとして計算しています。<br>・ほかの控除（生命保険料・医療費・住宅ローンなど）は入れていません。";
 }
 
 function init(){
-  $("ruleLabel").textContent = CONFIG.ruleLabel;
-  setupChips(); setupSelects();
-  ["inc","pref","kid16","kid19","sideInc","sideExp","goal","ideco"].forEach(id => $(id).addEventListener("input", render));
-  render();
+  $("ruleLabel").textContent = CONFIG.ruleLabel.replace("で計算", "");
+  const pref = $("pref");
+  Object.keys(CONFIG.kenpo).forEach(k => { const o = document.createElement("option"); o.value = o.textContent = k; pref.appendChild(o); });
+  pref.value = S.pref;
+  ["kid16","kid19"].forEach(id => { for (let i = 0; i <= 4; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i + "人"; $(id).appendChild(o); } });
+
+  $("startBtn").onclick = () => goStep(1);
+  $("backBtn").onclick = () => S.step > 1 ? goStep(S.step - 1) : show("sStart");
+  $("editBtn").onclick = () => goStep(1);
+  document.querySelectorAll("[data-next]").forEach(b => b.onclick = () => {
+    if (S.step === 1 && !(S.inc > 0 && S.inc <= 5000)) { $("incErr").textContent = "年収を 1〜5000 万円で入れてください"; return; }
+    goStep(S.step + 1);
+  });
+  $("showResult").onclick = () => { show("sResult"); render(); };
+
+  $("inc").addEventListener("input", () => {
+    const v = Math.round(parseFloat($("inc").value));
+    if (v > 0 && v <= 5000) { $("incErr").textContent = ""; setInc(v, "inc"); } else { S.inc = NaN; }
+  });
+  [$("incR"), $("incR2")].forEach(r => r.addEventListener("input", () => { setInc(+r.value, r); if (r.id === "incR2") render(); }));
+
+  document.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b) return;
+    g.querySelectorAll(".opt").forEach(o => o.classList.toggle("on", o === b));
+    S[g.dataset.name] = b.dataset.v;
+    if (g.dataset.name === "age") setTimeout(() => goStep(3), 220);
+  }));
+  pref.addEventListener("change", () => { S.pref = pref.value; });
+  ["kid16","kid19"].forEach(id => $(id).addEventListener("change", () => { S[id] = +$(id).value; }));
+
+  document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.dataset.panel === t.dataset.tab));
+  });
+  ["goal","sideInc","sideExp","ideco"].forEach(id => $(id).addEventListener("input", render));
+  setInc(S.inc);
 }
 init();
 </script>
