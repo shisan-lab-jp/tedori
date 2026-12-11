@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>あなたの手取り計算｜会社員の資産形成ラボ</title>
+<style>
+:root{--navy:#1B2F5B;--navy2:#2C4478;--orange:#D85A30;--ink:#1a2540;--sub:#5F5E5A;--line:#D3D1C7;--bg:#F6F7FB;--cream:#FAEEDA;--cream-ink:#633806;--green:#06C755}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:480px;margin:0 auto;padding:14px 14px 40px}
+.head{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px}
+.head small{display:block;color:#B5D4F4;font-size:12px}
+.head h1{margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:.02em}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.card h2{font-size:16px;margin:0 0 8px;color:var(--navy)}
+label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+.inrow{display:flex;align-items:center;gap:8px}
+input[type=number]{width:100%;font-size:20px;padding:8px 10px;border:1.5px solid #B4B2A9;border-radius:10px;color:var(--ink);background:#fff}
+input[type=number]:focus{outline:none;border-color:var(--navy2)}
+.unit{font-size:16px;white-space:nowrap}
+select{width:100%;font-size:16px;padding:8px 10px;border:1.5px solid #B4B2A9;border-radius:10px;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid #B4B2A9;border-radius:999px;padding:6px 12px;font-size:14px;background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{text-align:center;margin:4px 0}
+.big .lb{font-size:13px;color:var(--sub)}
+.big .num{font-size:44px;font-weight:700;color:var(--orange);line-height:1.15}
+.big .num span{font-size:18px}
+.big .mo{font-size:14px;color:var(--sub)}
+.bar{display:flex;height:18px;border-radius:5px;overflow:hidden;margin:12px 0 6px}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.lg b{float:right;font-weight:700}
+.note{font-size:12px;color:var(--sub);margin-top:8px}
+.side{background:var(--cream);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--cream-ink)}
+.side h2{color:var(--cream-ink);font-size:17px;margin:0 0 4px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.res div{background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--cream-ink)}
+.res b{display:block;font-size:20px;color:var(--ink)}
+.res .keep b{color:var(--orange)}
+.cta{display:block;background:var(--green);color:#fff;text-decoration:none;text-align:center;font-weight:700;font-size:16px;border-radius:12px;padding:14px;margin-top:14px}
+.cta small{display:block;font-weight:400;font-size:12px}
+details{margin-top:12px;font-size:13px;color:var(--sub)}
+details summary{cursor:pointer;color:var(--navy2)}
+.err{color:#A32D2D;font-size:13px;min-height:1em}
+.foot{font-size:11px;color:var(--sub);margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+  <small id="ruleLabel">いまのルール（2026年）で計算</small>
+  <h1>あなたの手取り計算</h1>
+</div>
+
+<div class="card">
+  <label class="f" for="inc">年収（額面・ボーナスこみ）</label>
+  <div class="inrow"><input id="inc" type="number" inputmode="decimal" min="0" max="5000" step="1" value="600"><span class="unit">万円</span></div>
+  <div class="err" id="incErr"></div>
+
+  <label class="f">年齢</label>
+  <div class="chips" data-name="age">
+    <button class="chip on" data-v="u40">40歳未満</button>
+    <button class="chip" data-v="40s">40〜64歳</button>
+    <button class="chip" data-v="65">65歳以上</button>
+  </div>
+
+  <label class="f" for="pref">住んでいる・勤めている都道府県（健康保険の率）</label>
+  <select id="pref"></select>
+
+  <label class="f">配偶者（夫・妻）</label>
+  <div class="chips" data-name="spouse">
+    <button class="chip on" data-v="none">いない・共働き</button>
+    <button class="chip" data-v="dep">いる（収入なし・パート少し）</button>
+  </div>
+
+  <div class="grid2">
+    <div><label class="f" for="kid16">16〜18歳の子</label><select id="kid16"></select></div>
+    <div><label class="f" for="kid19">19〜22歳の子</label><select id="kid19"></select></div>
+  </div>
+</div>
+
+<div class="card" id="result">
+  <div class="big">
+    <div class="lb">1年の手取り</div>
+    <div class="num" id="take">—</div>
+    <div class="mo" id="takeMo"></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="lg" id="legend"></div>
+  <div class="note" id="pull"></div>
+</div>
+
+<div class="side">
+  <h2>副業でかせいだら、いくら残る？</h2>
+  <div class="grid2">
+    <div><label class="f" for="sideInc" style="color:var(--cream-ink)">副業の売上（月）</label>
+      <div class="inrow"><input id="sideInc" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="5"><span class="unit">万円</span></div></div>
+    <div><label class="f" for="sideExp" style="color:var(--cream-ink)">そのための経費（月）</label>
+      <div class="inrow"><input id="sideExp" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="0"><span class="unit">万円</span></div></div>
+  </div>
+  <div class="res">
+    <div>ふえる税金（1年）<b id="sideTax">—</b></div>
+    <div class="keep">手元に残る（1年）<b id="sideKeep">—</b></div>
+  </div>
+  <div class="note" style="color:var(--cream-ink)" id="sideNote"></div>
+</div>
+
+<a class="cta" id="cta" href="#">LINE で「税金を減らす方法」を受けとる<small id="ctaSub">トークに「講座」と送ってください</small></a>
+
+<details>
+  <summary>この計算の前提</summary>
+  <div id="assume"></div>
+</details>
+
+<div class="foot">
+  ※金額は目安です。会社の健康保険組合・ボーナスの回数・前の年の所得・住んでいる町などで変わります。<br>
+  ※一般的なしくみをもとにした計算で、一人ひとりへのアドバイスではありません。<br>
+  会社員の資産形成ラボ
+</div>
+</div>
+
+<script>
+/* ===== 毎年ここだけ直す（数字の出どころは README.md） ===== */
+const CONFIG = {
+  ruleLabel: "いまのルール（2026年）で計算",
+  lineUrl: "https://lin.ee/ZLTqMye",
+  lineWord: "講座",
+  // 給与所得控除の最低額（所得税は令和8・9年分、住民税は令和9・10年度分。本則69万＋特例5万）
+  // 給与所得は、収入660万円未満は国の表（4,000円きざみ）、それ以上は式で出す。所得税も住民税も同じ
+  kyuyoMin: 740000,
+  // 所得税：基礎控除（合計所得 → 控除額）令和8・9年分
+  kisoKojo: [
+    {upTo: 4890000, v: 1040000},
+    {upTo: 6550000, v: 670000},
+    {upTo: 23500000, v: 620000},
+    {upTo: 24000000, v: 480000},
+    {upTo: 24500000, v: 320000},
+    {upTo: 25000000, v: 160000},
+    {upTo: Infinity, v: 0},
+  ],
+  // 住民税の基礎控除（所得税の改正は入らず 43万円のまま）
+  juminKiso: [
+    {upTo: 24000000, v: 430000},
+    {upTo: 24500000, v: 290000},
+    {upTo: 25000000, v: 150000},
+    {upTo: Infinity, v: 0},
+  ],
+  juminRate: 0.10,
+  juminKintou: 5000,          // 均等割（森林環境税こみ）
+  // 住民税がかからない線（1級地の例）：独身 45万円、家族がいると 35万円×(本人＋家族の人数)＋31万円
+  juminHikazei: {single: 450000, perPerson: 350000, add: 310000},
+  // 所得税の速算表
+  shotokuTable: [
+    {upTo: 1949000, r: 0.05, d: 0},
+    {upTo: 3299000, r: 0.10, d: 97500},
+    {upTo: 6949000, r: 0.20, d: 427500},
+    {upTo: 8999000, r: 0.23, d: 636000},
+    {upTo: 17999000, r: 0.33, d: 1536000},
+    {upTo: 39999000, r: 0.40, d: 2796000},
+    {upTo: Infinity, r: 0.45, d: 4796000},
+  ],
+  fukko: 0.021,
+  // 配偶者控除・扶養控除（所得税／住民税）
+  // 配偶者控除（本人の合計所得で減る。jinteki は住民税の調整控除に使う差）
+  haigusha: [
+    {upTo: 9000000, shotoku: 380000, jumin: 330000, jinteki: 50000},
+    {upTo: 9500000, shotoku: 260000, jumin: 220000, jinteki: 40000},
+    {upTo: 10000000, shotoku: 130000, jumin: 110000, jinteki: 20000},
+    {upTo: Infinity, shotoku: 0, jumin: 0, jinteki: 0},
+  ],
+  fuyo16: {shotoku: 380000, jumin: 330000, jinteki: 50000},
+  fuyo19: {shotoku: 630000, jumin: 450000, jinteki: 180000},
+  // 社会保険（本人負担の率）
+  pension: 0.0915,
+  pensionMaxStd: 650000,      // 2027年9月から 68万円
+  koyo: 0.005,                // 令和8年度 一般の事業（2026/4〜2027/3）
+  kodomo: 0.00115,            // 子ども・子育て支援金（全体 0.23%）。令和9年度の率はまだ
+  kodomoMonths: 11,           // 2026年は4月分からなので 11か月分
+  kaigo: 0.0081,              // 介護保険（40〜64歳。全体 1.62%）
+  // 協会けんぽ 健康保険料率（令和8年度。全体の率。本人はこの半分）
+  kenpo: {"北海道":0.1028,"青森県":0.0985,"岩手県":0.0951,"宮城県":0.101,"秋田県":0.1001,"山形県":0.0975,"福島県":0.095,"茨城県":0.0952,"栃木県":0.0982,"群馬県":0.0968,"埼玉県":0.0967,"千葉県":0.0973,"東京都":0.0985,"神奈川県":0.0992,"新潟県":0.0921,"富山県":0.0959,"石川県":0.097,"福井県":0.0971,"山梨県":0.0955,"長野県":0.0963,"岐阜県":0.098,"静岡県":0.0961,"愛知県":0.0993,"三重県":0.0977,"滋賀県":0.0988,"京都府":0.0989,"大阪府":0.1013,"兵庫県":0.1012,"奈良県":0.0991,"和歌山県":0.1006,"鳥取県":0.0986,"島根県":0.0994,"岡山県":0.1005,"広島県":0.0978,"山口県":0.1015,"徳島県":0.1024,"香川県":0.1002,"愛媛県":0.0998,"高知県":0.1005,"福岡県":0.1011,"佐賀県":0.1055,"長崎県":0.1006,"熊本県":0.1008,"大分県":0.1008,"宮崎県":0.0977,"鹿児島県":0.1013,"沖縄県":0.0944},
+};
+/* ===== ここまで ===== */
+
+const PENSION_GRADES = [[93000,88000],[101000,98000],[107000,104000],[114000,110000],[122000,118000],[130000,126000],[138000,134000],[146000,142000],[155000,150000],[165000,160000],[175000,170000],[185000,180000],[195000,190000],[210000,200000],[230000,220000],[250000,240000],[270000,260000],[290000,280000],[310000,300000],[330000,320000],[350000,340000],[370000,360000],[395000,380000],[425000,410000],[455000,440000],[485000,470000],[515000,500000],[545000,530000],[575000,560000],[605000,590000],[635000,620000],[Infinity,650000]];
+const HEALTH_GRADES = [[63000,58000],[73000,68000],[83000,78000]].concat(PENSION_GRADES.slice(0,-1)).concat([[665000,650000],[695000,680000],[730000,710000],[770000,750000],[810000,790000],[855000,830000],[905000,880000],[955000,930000],[1005000,980000],[1055000,1030000],[1115000,1090000],[1175000,1150000],[1235000,1210000],[1295000,1270000],[1355000,1330000],[Infinity,1390000]]);
+
+function grade(table, monthly){ for(const [lim,std] of table){ if(monthly < lim) return std; } return table[table.length-1][1]; }
+function pick(table, x){ for(const t of table){ if(x <= t.upTo) return t; } return table[table.length-1]; }
+function floor1000(x){ return Math.floor(x/1000)*1000; }
+function floor100(x){ return Math.floor(x/100)*100; }
+
+function kyuyoShotoku(s){
+  const m = CONFIG.kyuyoMin;
+  if (s < m + 1000) return 0;
+  if (s < 2191000) return s - m;
+  if (s < 2193000) return 1451000;
+  if (s < 2196000) return 1453000;
+  if (s < 2200000) return 1456000;
+  const q = Math.floor(s / 4 / 1000) * 1000;
+  if (s < 3600000) return q * 2.8 - 80000;
+  if (s < 6600000) return q * 3.2 - 440000;
+  if (s < 8500000) return Math.floor(s * 0.9 - 1100000);
+  return s - 1950000;
+}
+
+function shotokuZei(kazei){ if(kazei <= 0) return 0; const t = pick(CONFIG.shotokuTable, kazei); const base = kazei * t.r - t.d; return floor100(Math.max(0, base) * (1 + CONFIG.fukko)); }
+
+function socialIns(salary, age, pref){
+  const monthly = salary / 12;
+  const hStd = grade(HEALTH_GRADES, monthly);
+  const pStd = Math.min(grade(PENSION_GRADES, monthly), CONFIG.pensionMaxStd);
+  const kenpoRate = (CONFIG.kenpo[pref] ?? CONFIG.kenpo["東京都"]) / 2;
+  const health = hStd * kenpoRate * 12;
+  const kaigo = age === "40s" ? hStd * CONFIG.kaigo * 12 : 0;
+  const kodomo = hStd * CONFIG.kodomo * CONFIG.kodomoMonths;
+  const pension = age === "65" ? pStd * CONFIG.pension * 12 : pStd * CONFIG.pension * 12;
+  const koyo = salary * CONFIG.koyo;
+  return {health: Math.round(health + kaigo + kodomo), pension: Math.round(pension), koyo: Math.round(koyo)};
+}
+
+function calc(p){
+  const s = p.salary, extra = p.sideProfit || 0;
+  const si = socialIns(s, p.age, p.pref);
+  const siTotal = si.health + si.pension + si.koyo;
+
+  const goukei = kyuyoShotoku(s) + extra;
+  const hai = p.spouse === "dep" ? pick(CONFIG.haigusha, goukei) : {shotoku: 0, jumin: 0, jinteki: 0};
+
+  // 所得税
+  let dedS = siTotal + pick(CONFIG.kisoKojo, goukei).v + hai.shotoku;
+  dedS += p.kid16 * CONFIG.fuyo16.shotoku + p.kid19 * CONFIG.fuyo19.shotoku;
+  const kazeiS = floor1000(Math.max(0, goukei - dedS));
+  const shotoku = shotokuZei(kazeiS);
+
+  // 住民税（所得割＋均等割）
+  let dedJ = siTotal + pick(CONFIG.juminKiso, goukei).v + hai.jumin;
+  dedJ += p.kid16 * CONFIG.fuyo16.jumin + p.kid19 * CONFIG.fuyo19.jumin;
+  const kazeiJ = floor1000(Math.max(0, goukei - dedJ));
+  const family = (p.spouse === "dep" ? 1 : 0) + p.kid16 + p.kid19;
+  const H = CONFIG.juminHikazei;
+  const hikazei = family === 0 ? H.single : H.perPerson * (1 + family) + H.add;
+  let jumin = 0;
+  if (goukei > hikazei) {
+    let wari = kazeiJ * CONFIG.juminRate;
+    if (kazeiJ > 0 && goukei <= 25000000) {
+      const jinteki = 50000 + hai.jinteki + p.kid16 * CONFIG.fuyo16.jinteki + p.kid19 * CONFIG.fuyo19.jinteki;
+      const chosei = kazeiJ <= 2000000 ? Math.min(jinteki, kazeiJ) * 0.05 : Math.max(jinteki - (kazeiJ - 2000000), 50000) * 0.05;
+      wari = Math.max(0, wari - chosei);
+    }
+    jumin = floor100(wari) + CONFIG.juminKintou;
+  }
+  const take = s - siTotal - shotoku - jumin;
+  return {si, siTotal, shotoku, jumin, take, kazeiS, kazeiJ};
+}
+
+/* ===== 画面 ===== */
+const $ = id => document.getElementById(id);
+const state = {age: "u40", spouse: "none"};
+const man = x => (Math.round(x / 1000) / 10).toLocaleString("ja-JP", {maximumFractionDigits: 1});
+
+function setupChips(){
+  document.querySelectorAll(".chips").forEach(g => {
+    g.addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      g.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+      state[g.dataset.name] = b.dataset.v; render();
+    });
+  });
+}
+function setupSelects(){
+  const pref = $("pref");
+  Object.keys(CONFIG.kenpo).forEach(k => { const o = document.createElement("option"); o.value = o.textContent = k; pref.appendChild(o); });
+  pref.value = "東京都";
+  ["kid16","kid19"].forEach(id => { for (let i=0;i<=4;i++){ const o=document.createElement("option"); o.value=i; o.textContent = i + "人"; $(id).appendChild(o);} });
+}
+
+function render(){
+  const v = parseFloat($("inc").value);
+  if (!(v > 0) || v > 5000) { $("incErr").textContent = "年収を 1〜5000 万円で入れてください"; return; }
+  $("incErr").textContent = "";
+  const p = {salary: Math.round(v * 10000), age: state.age, pref: $("pref").value, spouse: state.spouse,
+             kid16: +$("kid16").value, kid19: +$("kid19").value};
+  const r = calc(p);
+  $("take").innerHTML = "約" + man(r.take) + "<span>万円</span>";
+  $("takeMo").textContent = "12か月でわると 月 約" + man(r.take / 12) + "万円";
+  const parts = [["手取り", r.take, "#1B2F5B"], ["社会保険", r.siTotal, "#85B7EB"], ["所得税", r.shotoku, "#EF9F27"], ["住民税", r.jumin, "#F0997B"]];
+  $("bar").innerHTML = parts.map(([, x, c]) => `<div style="width:${Math.max(0, x / p.salary * 100)}%;background:${c}"></div>`).join("");
+  $("legend").innerHTML = parts.map(([n, x, c]) => `<div><i style="background:${c}"></i>${n}<b>${man(x)}万</b></div>`).join("");
+  $("pull").textContent = "引かれるお金は 1年で 約" + man(p.salary - r.take) + "万円（額面の " + Math.round((p.salary - r.take) / p.salary * 100) + "%）";
+
+  const si = Math.max(0, parseFloat($("sideInc").value) || 0), se = Math.max(0, parseFloat($("sideExp").value) || 0);
+  const profit = Math.max(0, Math.round((si - se) * 12 * 10000));
+  const r2 = calc({...p, sideProfit: profit});
+  const addTax = (r2.shotoku + r2.jumin) - (r.shotoku + r.jumin);
+  $("sideTax").textContent = "約" + man(addTax) + "万円";
+  $("sideKeep").textContent = "約" + man(profit - addTax) + "万円";
+  $("sideNote").textContent = profit > 0
+    ? "もうけ 1年 約" + man(profit) + "万円のうち、約" + Math.round(addTax / profit * 100) + "% が税金になります（業務委託など、給料ではない副業の場合）。"
+    : "売上より経費が多いときは、税金はふえません。";
+  $("assume").innerHTML = "・ボーナスなしで、毎月同じ給料として計算しています。<br>・健康保険は協会けんぽの率です（健康保険組合の会社は少し変わります）。<br>・住民税は、この年の所得にかかる分（翌年の6月から払う分）です。<br>・ほかの控除（生命保険料・iDeCo・医療費・住宅ローンなど）は入れていません。";
+}
+
+function init(){
+  $("ruleLabel").textContent = CONFIG.ruleLabel;
+  $("cta").href = CONFIG.lineUrl;
+  $("ctaSub").textContent = "トークに「" + CONFIG.lineWord + "」と送ってください";
+  setupChips(); setupSelects();
+  ["inc","pref","kid16","kid19","sideInc","sideExp"].forEach(id => $(id).addEventListener("input", render));
+  render();
+}
+init();
+</script>
+</body>
+</html>
