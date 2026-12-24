@@ -259,7 +259,7 @@ details summary{cursor:pointer;color:var(--navy2)}
     <h3>攻め　かせぐ・経費を使う</h3>
     <p class="lead">業務委託など、給料ではない副業の場合</p>
     <div class="two">
-      <div><label for="sideInc">副業の売上（月）</label><div class="inl"><input id="sideInc" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="5">万円</div></div>
+      <div><label for="sideInc">副業の売上（月）</label><div class="inl"><input id="sideInc" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="0">万円</div></div>
       <div><label for="sideExp">そのための経費（月）</label><div class="inl"><input id="sideExp" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="0">万円</div></div>
     </div>
     <div class="pair">
@@ -469,7 +469,7 @@ function needProfit(p, base, goalYear){
 
 /* ===== 画面 ===== */
 const $ = id => document.getElementById(id);
-const S = {inc: 600, age: "u40", pref: "東京都", spouse: "none", kid16: 0, kid19: 0, goal: 3, sideInc: 5, sideExp: 0, ideco: 2, step: 1};
+const S = {inc: 600, age: "u40", pref: "東京都", spouse: "none", kid16: 0, kid19: 0, goal: 3, sideInc: 0, sideExp: 0, ideco: 2, step: 1};
 const man = x => (Math.round(x / 1000) / 10).toLocaleString("ja-JP", {maximumFractionDigits: 1});
 const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
 const AGE = {u40: "40歳未満", "40s": "40〜64歳", "65": "65歳以上"};
@@ -523,7 +523,7 @@ function render(){
   $("sideKeep").textContent = "約" + man(profit - addTax) + "万円";
   let note = profit > 0
     ? "もうけ1年 約" + man(profit) + "万円のうち、約" + Math.round(addTax / profit * 100) + "%が税金になります。"
-    : "売上より経費が多いときは、税金はふえません。";
+    : si === 0 ? "副業をしている人は、毎月の売上を入れると、残る金額がわかります。" : "売上より経費が多いときは、税金はふえません。";
   if (profit > 0 && se > 0) {
     const r3 = calc({...p, sideProfit: Math.round(si * 12 * 10000)});
     note += "経費1年 約" + man(se * 12 * 10000) + "万円で、税金が約" + man((r3.shotoku + r3.jumin) - (r2.shotoku + r2.jumin)) + "万円へっています（仕事に本当に使ったお金だけが経費です）。";
